@@ -3,14 +3,12 @@
 Name: python-%{srcname}
 Summary: A Python library for creating text UI
 Url: https://github.com/rhinstaller/python-%{srcname}
-Version: 1.1.1
-Release: 3%{?dist}
+Version: 1.1.3
+Release: 1%{?dist}
 # This tarball was created from upstream git:
 #   git clone https://github.com/rhinstaller/python-simpleline
 #   cd python-simpleline && make archive
 Source0: https://github.com/rhinstaller/python-%{srcname}/archive/%{srcname}-%{version}.tar.gz
-
-Patch0: 0001-Always-close-the-password-dialog.patch
 
 License: GPLv2+
 BuildArch: noarch
@@ -43,7 +41,6 @@ Printed lines are never rewritten!
 
 %prep
 %setup -q -n %{srcname}-%{version}
-%patch0 -p1
 
 %build
 %make_build
@@ -62,9 +59,17 @@ make test
 %{python3_sitelib}/*
 
 %changelog
-* Thu Sep 1 2022 Radek Vykydal <rvykydal@redhat.com> - 1.1.1-3
-- Always close the password dialog
-  Resolves: rhbz#2121914
+* Thu Oct 27 2022 Jiri Konecny <jkonecny@redhat.com> - 1.1.3-1
+- Add tests for UIScreen wide disabling of concurrency check (jkonecny)
+- Abstract registering signal handler in the InputHandler constructor (jkonecny)
+- Allow to disable concurrency check for all UIScreen inputs (jkonecny)
+- Enable execution of the tests on GitHub actions (jkonecny)
+- Add Makefile target for container tests execution (jkonecny)
+- Remove pocketlint from the build requires (jkonecny)
+
+* Thu Sep 22 2022 Jiri Konecny <jkonecny@redhat.com> - 1.1.2-1
+- Always close the password dialog (vponcova)
+  Resolves: rhbz#2125272
 
 * Tue Aug 11 2020 Jiri Konecny <jkonecny@redhat.com> - 1.1.1-2
 - Fix file extension of gating.yaml
